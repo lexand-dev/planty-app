@@ -3,5 +3,25 @@
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
-  }
+  },
+  "workbench.colorCustomizations": {
+    "activityBar.activeBackground": "#ea9e45",
+    "activityBar.background": "#ea9e45",
+    "activityBar.foreground": "#15202b",
+    "activityBar.inactiveForeground": "#15202b99",
+    "activityBarBadge.background": "#e2fcf0",
+    "activityBarBadge.foreground": "#15202b",
+    "commandCenter.border": "#15202b99",
+    "sash.hoverBorder": "#ea9e45",
+    "statusBar.background": "#e2861a",
+    "statusBar.foreground": "#15202b",
+    "statusBarItem.hoverBackground": "#b46b15",
+    "statusBarItem.remoteBackground": "#e2861a",
+    "statusBarItem.remoteForeground": "#15202b",
+    "titleBar.activeBackground": "#e2861a",
+    "titleBar.activeForeground": "#15202b",
+    "titleBar.inactiveBackground": "#e2861a99",
+    "titleBar.inactiveForeground": "#15202b99"
+  },
+  "peacock.color": "#e2861a"
 }
