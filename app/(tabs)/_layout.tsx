@@ -1,13 +1,14 @@
 import Entypo from "@expo/vector-icons/Entypo";
 import Feather from "@expo/vector-icons/Feather";
-import { Redirect, Tabs } from "expo-router";
+import { Link, Redirect, Tabs } from "expo-router";
 import React from "react";
-import { Platform } from "react-native";
+import { Platform, Pressable } from "react-native";
 
 import { HapticTab } from "@/components/HapticTab";
 import TabBarBackground from "@/components/ui/TabBarBackground";
 import { useUserStore } from "@/store/userStore";
 import { theme } from "@/theme";
+import AntDesign from "@expo/vector-icons/AntDesign";
 
 export default function TabLayout() {
   const hasFinishedOnboarding = useUserStore(
@@ -41,6 +42,13 @@ export default function TabLayout() {
           animation: "fade",
           tabBarIcon: ({ color, size }) => (
             <Entypo size={size} name="leaf" color={color} />
+          ),
+          headerRight: ({ tintColor }) => (
+            <Link href="/new" asChild>
+              <Pressable style={{ marginRight: 18 }} hitSlop={20}>
+                <AntDesign name="pluscircleo" size={24} color={tintColor} />
+              </Pressable>
+            </Link>
           ),
         }}
       />

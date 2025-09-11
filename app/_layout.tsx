@@ -25,6 +25,14 @@ export default function RootLayout() {
           animation: "fade",
         }}
       />
+      <Stack.Screen
+        name="new"
+        options={{
+          headerTitle: "New Plant",
+          animation: "fade",
+          presentation: "modal",
+        }}
+      />
     </Stack>
   );
 }

@@ -1,19 +1,38 @@
-import { ThemedText } from "@/components/ThemedText";
-import { ThemedView } from "@/components/ThemedView";
+import { PlantCard } from "@/components/PlantCard";
+import { PlantlyButton } from "@/components/PlantlyButton";
+import { usePlantStore } from "@/store/plantStore";
+import { theme } from "@/theme";
+import { useRouter } from "expo-router";
+import { FlatList, StyleSheet } from "react-native";
 
-export default function HomeScreen() {
+export default function App() {
+  const router = useRouter();
+  const plants = usePlantStore((state) => state.plants);
+
   return (
-    <ThemedView
-      style={{
-        padding: 16,
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <ThemedText style={{ fontSize: 24, fontWeight: "400", marginBottom: 16 }}>
-        Welcome to the Plantly App!
-      </ThemedText>
-    </ThemedView>
+    <FlatList
+      style={styles.container}
+      contentContainerStyle={styles.contentContainer}
+      data={plants}
+      renderItem={({ item }) => <PlantCard plant={item} />}
+      ListEmptyComponent={
+        <PlantlyButton
+          title="Add your first plant"
+          onPress={() => {
+            router.navigate("/new");
+          }}
+        />
+      }
+    />
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: theme.colorWhite,
+  },
+  contentContainer: {
+    padding: 12,
+  },
+});
