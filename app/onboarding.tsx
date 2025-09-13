@@ -48,6 +48,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 24,
+    fontFamily: "SpaceMono-Regular",
     fontWeight: "500",
     color: theme.colorWhite,
     textAlign: "center",
